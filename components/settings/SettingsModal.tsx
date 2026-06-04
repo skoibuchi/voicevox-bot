@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useChatStore } from '@/lib/store';
+import { getPersonalityBySpeakerId } from '@/lib/characterPersonalities';
 
 export default function SettingsModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -17,12 +18,16 @@ export default function SettingsModal() {
     const character = characters.find(c => c.speakerId === speakerId);
     if (character) {
       setCurrentCharacter(character);
+      // キャラクターに応じた性格設定を自動的に適用
+      // キャラクター名も渡すことで、定義がない場合も基本的な設定を生成
+      const personality = getPersonalityBySpeakerId(character.speakerId, character.name);
       setLocalSettings({
         ...localSettings,
         character: {
           ...localSettings.character,
           speakerId: character.speakerId,
           name: character.name,
+          personality: personality,
         },
       });
     }
