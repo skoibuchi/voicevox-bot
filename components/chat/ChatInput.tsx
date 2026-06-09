@@ -9,7 +9,7 @@ import { useChatStore } from '@/lib/store';
 export default function ChatInput() {
   const [input, setInput] = useState('');
   const { sendMessage, isLoading } = useChat();
-  const { speak } = useVoice();
+  const { speak, stop: stopVoice } = useVoice();
   const { isListening, transcript, start, stop, isSupported } = useSpeechRecognition();
   const { settings } = useChatStore();
 
@@ -25,6 +25,9 @@ export default function ChatInput() {
 
     const message = input.trim();
     setInput('');
+
+    // 新しいメッセージを送信する前に、現在再生中の音声を停止
+    stopVoice();
 
     try {
       const response = await sendMessage(message);
